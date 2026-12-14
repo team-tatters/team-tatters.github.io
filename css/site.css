@@ -1,0 +1,321 @@
+/* Tatters 보정 — 테마 styles.min.css 위에 얹는다. 로고 그림 대신 사이트 이름, 첫 화면 제품 목록 */
+.logo.logo-text, .mini-nav--logo.logo-text { background: none; width: auto; height: auto; text-indent: 0; }
+.logo-text { font-weight: 700; font-size: 1.25rem; color: inherit; text-decoration: none; white-space: nowrap; }
+.footer .logo-text { font-size: 1.1rem; }
+.section-cta .section--title, .section-cta .section--sub { word-break: keep-all; }   /* 첫 화면 아래 띠도 같은 규칙 — 500 폭에서 '있습 / 니다' 로 갈라졌다 */
+.md-content table { display: block; overflow-x: auto; }
+.md-content img { max-width: 100%; height: auto; }
+/* 로고 그림 (hugoplate_repo 의 Tatters 로고) — 테마의 Upstair 배경 로고를 같은 선택자 우선순위로 덮는다 */
+.header .left-block .logo.logo-img { background: none; width: auto; height: auto; display: inline-flex; align-items: center; }
+.mini-nav--logo.logo-img { background: none; width: auto; }   /* display 는 테마 그대로 — 모바일 메뉴를 펼칠 때만 보인다 */
+.logo-img img { display: block; height: 29px; width: auto; }
+.mini-nav--logo.logo-img img, .footer .logo-img img { height: 24px; }
+/* hero 글 + 그림 */
+@media screen and (min-width: 48em) { .hero { min-height: 0; } }   /* 높은 화면에서 hero 가 화면을 다 채워 제품 목록을 밀어내지 않게 */
+.hero--content { margin-top: 0; padding: 3rem 0 4rem; }
+.hero--layout.has-image { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2rem; }
+.hero--layout.has-image .hero--text-block { max-width: none; }
+.hero--image img { display: block; width: 100%; height: auto; }
+@media (max-width: 860px) {
+  .hero--layout.has-image { grid-template-columns: minmax(0, 1fr); }   /* 1fr 은 그림(1100px)의 최소 너비로 넓어진다 */
+  .hero--image { max-width: 28rem; margin: 0 auto; }
+}
+@media screen and (min-width: 701px) { .header .left-block { width: auto; } }   /* 테마는 120px 고정 — 로고(186px)가 눌리지 않게 */
+@media screen and (max-width: 700px) { .header .left-block .logo.logo-img img { height: 24px; max-width: none; } }   /* 좁은 화면: 테마대로 1.5rem 만 보여 유령 아이콘만 남는다 */
+/* hero 그림이 있으면 Upstair 장식 사선 배경(인라인 SVG)을 걷고 단색으로 — 검은 3D 글자가 어두운 면에 묻히지 않게 */
+.hero:has(.hero--layout.has-image) { background: #fffff3 !important; }
+@media screen and (max-width: 999px) { .hero .hero--text-block { padding-top: 2rem; } }   /* 테마는 9rem — 그림이 아래로 붙는 좁은 화면에서 위 여백이 과하다 */
+.md-content table td:first-child, .md-content table th:first-child { word-break: keep-all; min-width: 5.5rem; }   /* nowrap 은 긴 옵션 이름 표를 밀어냈다 — 한국어 단어만 지킨다 */
+/* About */
+.about--intro .feature-block { align-items: center; }
+.about--image img { display: block; width: 100%; max-width: 22rem; height: auto; margin: 0 auto; }
+.about--body .md-content { max-width: 46rem; }
+.about--body blockquote { border-left: 4px solid #0b7a5c; margin: 0 0 1.5rem; padding: .5rem 0 .5rem 1.25rem; color: #3d4852; }
+.company-info { display: grid; grid-template-columns: max-content 1fr; gap: .6rem 2rem; margin: 1.5rem 0 0; max-width: 46rem; }
+.company-info dt { color: #566270; white-space: nowrap; }
+.company-info dd { margin: 0; }
+@media (max-width: 600px) { .company-info { grid-template-columns: 1fr; gap: .2rem; } .company-info dd { margin-bottom: .8rem; } }
+.about .section { padding-top: 3rem; padding-bottom: 3rem; }   /* 테마 .section 여백은 랜딩용으로 커서 소개 페이지에서는 줄인다 */
+.about .about--intro { padding-top: 4rem; }
+.about .about--body { padding-top: 0; }
+.about .about--body .md-content { max-width: 52rem; }
+/* 2026-11-07 다듬기 — 캡처(1440·500) 보고 */
+/* 홈: 제품 목록·CTA 가 각각 테마 .section 여백(8rem)을 위아래로 가져 사이가 16rem 비었다 */
+.home .section-cta { padding: 4rem 0; background: #f8f9f4; border-top: 1px solid #eef0e8; }
+.section-cta .section--sub { margin-bottom: 2rem; }
+/* About: 헤더가 fixed(5rem)인데 첫 섹션 위 여백이 4rem 이라 좁은 화면에서 제목이 헤더 밑에 깔렸다 */
+.about .about--intro { padding-top: 8rem; }
+@media screen and (max-width: 700px) { .about .about--intro { padding-top: 7rem; } }
+/* 명세 이전/다음: 테마의 chevron 그림이 없다 — 화살표는 템플릿 글자로, 다음은 오른쪽 끝에 */
+.pagination a { display: flex; flex-direction: column; gap: .35rem; font-size: 1rem; }
+.pagination a small { color: #868e96; font-weight: 400; font-size: .8rem; }
+.pagination a[rel="next"], .pagination a[rel="next"]:first-of-type { margin-left: auto; margin-right: 0; text-align: right; }
+.md-content table th { text-align: left; }
+/* tasteskill 검사(consistency.mjs) 지적 반영 — 2026-11-07 */
+/* 대비: 테마 초록 #20c997 위 흰 글자 2.13:1 → 짙은 초록 5.3:1, hover 는 더 짙게(밝게 하면 대비가 떨어진다) */
+.button.primary { background-color: #0b7a5c; }
+.button.primary:hover { background-color: #08664c; }
+/* 보조 글 회색: 크림·옅은 바탕 위 3.3~4.25:1 → 6:1 안팎 */
+.hero .hero-cta a:not(.button) { color: #5c646d; }
+.section-cta .section--sub { color: #525a63; }
+/* 가장자리: 헤더(좌우 2rem)·푸터 아래줄을 본문 .container 와 같은 8vw 선에 */
+.header { padding-left: 8vw; padding-right: 8vw; }
+.footer-tm { color: #6b737c; }
+/* 코드 블록 — 테마의 인라인 code 스타일(밝은 배경·초록 글자·여백)이 pre 안에도 걸려 흰 막대가 생겼다 */
+.md-content .highlight pre { padding: 1rem 1.25rem; border-radius: 10px; border: 1px solid #e6e8e0; background: #f8f9f4 !important; overflow-x: auto; font-size: .85rem; line-height: 1.6; }
+.md-content pre code { background: none; padding: 0; color: inherit; font-size: inherit; font-weight: 400; }
+.md-content :not(pre) > code { color: #0b7a5c; background: #f1f3ec; border-radius: 4px; }   /* 테마 #20c997 는 흰 바탕 2.1:1 */
+.md-content table td { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* ── 2026-12-02 첫 화면 개편: 퀼트 조각 (오더 2026.12.02-04 task-08) ──────────────────────────
+   글꼴은 IBM Plex Sans KR 하나(코드 조각만 IBM Plex Mono, css/fonts.css 가 static/fonts 에서 낸다).
+   바탕은 서늘한 종이색, 행동 색 인디고, 조각 색은 Quilt 마크(static/images/products/quilt.svg)의 네 색 */
+:root {
+  --paper: #eef1f5; --paper-2: #e3e8ef; --ink: #141a26; --ink-2: #465064; --seam: #9aa6bb;
+  --indigo: #2d3fb8; --indigo-hover: #23329a;
+  --q-blue: #3184EB; --q-teal: #2C9CA8; --q-green: #5BBE90; --q-lime: #84D84C;
+  --font-sans: "IBM Plex Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+body, html, button, input { font-family: var(--font-sans); }
+code, pre, kbd, samp { font-family: var(--font-mono); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; border-radius: 6px; }
+
+/* 첫 화면의 바탕 · 머리 · 발 */
+body.home, html:has(body.home) { background: var(--paper); }
+.home .header { background-color: rgba(238, 241, 245, .95); border-bottom: 1.5px dashed var(--seam); }
+.home .nav-item { color: var(--ink-2); }
+.home .nav-item:hover, .home .nav-item.active { color: var(--indigo); }
+.home .footer { background: var(--paper); color: var(--ink-2); border-top: 1.5px dashed var(--seam); }
+.home .lower-footer { border-top-color: var(--paper-2); }
+.home .footer-tm { color: var(--ink-2); }
+
+.tl { color: var(--ink); font-size: 17px; line-height: 1.6; }
+.tl p { color: inherit; }
+.tl-wrap { padding: 0 max(20px, 8vw); }   /* 머리(8vw)와 같은 선 */
+.tl-h2 { margin: 0; font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.02em; font-weight: 700; word-break: keep-all; }
+.tl-sub { margin: .5rem 0 0; color: var(--ink-2) !important; word-break: keep-all; }
+.tl-mono { font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55; }
+
+/* 행동 — 주행동 하나(인디고), 나머지는 테두리 */
+.tl-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.tl-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; font-size: 15px; font-weight: 600; line-height: 1.2; text-decoration: none; transition: background-color .15s, border-color .15s, color .15s; }
+.tl-btn--primary { background: var(--indigo); color: #fff; }
+.tl-btn--primary:hover { background: var(--indigo-hover); color: #fff; }
+.tl-btn--secondary { border: 1.5px solid var(--ink); color: var(--ink); background: transparent; }
+.tl-btn--secondary:hover { border-color: var(--indigo); color: var(--indigo); }
+.tl-link { color: var(--indigo); font-size: 15px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.tl-link:hover { text-decoration-thickness: 2px; }
+.tl-link--light { color: #c9d2f6; }
+
+/* 첫 화면: 왼쪽 글, 오른쪽 퀼트 */
+.tl-hero { padding: calc(5rem + 64px) 0 88px; }   /* 머리가 fixed(5rem) */
+.tl-hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; }
+.tl-hero__text { display: flex; flex-direction: column; gap: 24px; }
+.tl-hero__title { margin: 0; font-size: clamp(2.5rem, 1.4rem + 3vw, 3.75rem); line-height: 1.1; letter-spacing: -.025em; font-weight: 700; color: var(--ink); }
+.tl-hero__title p, .tl-hero__sub p { margin: 0; }
+.tl-hero__sub { margin: 0; font-size: 19px; color: var(--ink-2) !important; max-width: 30em; word-break: keep-all; }
+
+.tl-quilt {
+  display: grid; gap: 10px; padding: 10px; border: 1.5px dashed var(--seam); border-radius: 18px; background: var(--paper-2);
+  grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 150px;
+  grid-template-areas: "c1 ap ap c2" "tm c3 ag c4" "dc dc c5 c6";
+}
+.tl-patch { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 10px; overflow: hidden; outline: 1.5px dashed rgba(255, 255, 255, .6); outline-offset: -6px; }
+.tl-patch > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tl-patch--c1 { grid-area: c1; } .tl-patch--c2 { grid-area: c2; } .tl-patch--c3 { grid-area: c3; } .tl-patch--c4 { grid-area: c4; }
+.tl-patch--c5 { grid-area: c5; } .tl-patch--c6 { grid-area: c6; }
+.tl-patch--ap { grid-area: ap; } .tl-patch--tm { grid-area: tm; } .tl-patch--ag { grid-area: ag; } .tl-patch--dc { grid-area: dc; }
+.tl-patch--dark { background: #1b1f26; color: #e6e8ee; }
+.tl-patch--term { background: #0f1115; color: #9fe6c2; }
+.tl-patch--light { background: #fff; color: var(--ink); outline-color: rgba(154, 166, 187, .55); }
+.tl-patch--blank { background: var(--paper-2); outline-color: var(--seam); }
+.tl-patch__head { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.3; }
+.tl-patch__head b { font-weight: 600; min-width: 0; }
+.tl-pill { margin-left: auto; flex: none; font-size: 11px; background: rgba(227, 179, 65, .18); color: #e3b341; border-radius: 999px; padding: 1px 8px; }
+.tl-cmd { color: #c9d4ff; }
+.tl-patch__btns { display: flex; gap: 6px; margin-top: auto; }
+.tl-fake-btn { border: 1px solid #3a414d; border-radius: 6px; padding: 3px 10px; font-size: 12px; }
+.tl-fake-btn--go { background: #2f6fd6; border-color: #2f6fd6; color: #fff; }
+.tl-caret { color: #e3b341; animation: tl-blink 1.1s steps(1) infinite; }
+@keyframes tl-blink { 50% { opacity: 0; } }
+.tl-agent { display: inline-grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 8px; background: #f1f3f7; box-shadow: inset 0 0 0 1px #dfe4ec; }
+.tl-agent--dark { width: 24px; height: 24px; border-radius: 7px; background: rgba(255, 255, 255, .92); box-shadow: none; }
+.tl-agent img { display: block; width: 16px; height: 16px; }
+.tl-agent--dark img { width: 14px; height: 14px; }
+.tl-patch__agents { display: flex; gap: 6px; }
+.tl-patch__line { font-size: 13.5px; line-height: 1.45; word-break: keep-all; }
+.tl-dec-id { color: var(--ink-2); }
+
+/* 제품 — 카드 대신 솔기로 나뉜 줄: 이름 + 상태 / 설명 / 행동 */
+.tl-products { padding: 0 0 72px; }
+.tl-rows { list-style: none; margin: 16px 0 0; padding: 0; border-bottom: 1.5px dashed var(--seam); }
+.tl-row { display: grid; grid-template-columns: 220px minmax(0, 1fr) 220px; gap: 32px; padding: 36px 0; align-items: start; border-top: 1.5px dashed var(--seam); }
+.tl-row__head { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.tl-row__name { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 28px; line-height: 1.2; font-weight: 700; color: var(--ink); }
+.tl-row__mark { display: block; width: 28px; height: 28px; object-fit: contain; }
+.tl-status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); }
+.tl-status i { width: 9px; height: 9px; border-radius: 50%; background: var(--seam); }
+.tl-status.s-public i { background: var(--q-green); }
+.tl-status.s-validating i { background: var(--q-blue); }
+.tl-status.s-private-validating i { background: var(--q-teal); }
+.tl-kind { font-size: 14px; color: var(--ink-2); }
+.tl-row__body { display: flex; flex-direction: column; gap: 14px; }
+.tl-row__tagline { margin: 0; font-size: 19px; line-height: 1.6; color: var(--ink) !important; word-break: keep-all; }
+.tl-tools { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.tl-tool { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px #d7dde7; }
+.tl-tool img { display: block; width: 18px; height: 18px; object-fit: contain; }
+.tl-row__act { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+
+/* 일하는 방법 — 어두운 띠, 번호 없는 정의 목록 */
+.tl-method { background: var(--ink); color: var(--paper); padding: 80px 0; }
+.tl-method .tl-h2 { color: var(--paper); }
+.tl-method__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; }
+.tl-method__head { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.tl-defs { margin: 0; display: flex; flex-direction: column; gap: 26px; }
+.tl-def dt { font-weight: 600; font-size: 20px; line-height: 1.4; color: var(--paper); word-break: keep-all; }
+.tl-def dd { margin: 6px 0 0; color: #b9c2d3; word-break: keep-all; }
+.tl-def + .tl-def { padding-top: 26px; border-top: 1.5px dashed rgba(154, 166, 187, .45); }
+
+/* 아래 띠 */
+.tl-band { padding: 72px 0; }
+.tl-band__inner { display: flex; align-items: center; gap: 24px 40px; flex-wrap: wrap; }
+.tl-band__text { flex: 1 1 28rem; min-width: 0; }
+
+/* About 도 같은 제품 줄을 쓴다 — 흰 바탕에서 */
+.about .tl-products { padding: 3rem 0; }
+.about .tl-products .tl-h2 { color: #343a40; }   /* 본문 .container 와 같은 8vw 선(tl-wrap) 그대로, 제목 색만 About 의 다른 제목과 맞춘다 */
+
+@media (max-width: 1080px) {
+  .tl-row { grid-template-columns: 180px minmax(0, 1fr); }
+  .tl-row__act { grid-column: 2; flex-direction: row; align-items: center; flex-wrap: wrap; }
+}
+@media (max-width: 900px) {
+  .tl-hero { padding: calc(5rem + 32px) 0 56px; }
+  .tl-hero__grid, .tl-method__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .tl-row { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 28px 0; }
+  .tl-row__head { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+  .tl-row__name { width: 100%; font-size: 24px; }
+  .tl-row__act { grid-column: auto; }
+  .tl-row__tagline { font-size: 17px; }
+  .tl-method { padding: 56px 0; }
+  .tl-band { padding: 56px 0; }
+}
+@media (max-width: 600px) {
+  .tl-quilt {
+    gap: 8px; padding: 8px; border-radius: 14px;
+    grid-auto-rows: auto; grid-template-rows: minmax(108px, auto) minmax(96px, auto) minmax(84px, auto) 44px;
+    grid-template-areas: "ap ap ap c1" "tm tm ag ag" "c2 dc dc dc" "c3 c4 c5 c6";
+  }
+  .tl-patch { padding: 12px; }
+  .tl-hero__sub { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl-caret { animation: none; }
+  .tl-btn { transition: none; }
+}
+
+/* ── 2026-12-07 여섯 언어 (feat/home-i18n) ─────────────────────────────────────────────
+   en · ko · ja · zh · es · fr. 글꼴: ko·en·es·fr 는 IBM Plex Sans KR(라틴 조각 포함),
+   ja · zh 는 라틴만 Plex(Tatters Plex Latin, fonts.css) 이고 한자 · 가나는 시스템 글꼴 — Plex KR 의 한자는 한국식 글자꼴이라 섞이면 어색하다 */
+html:lang(ja) { --font-sans: "Tatters Plex Latin", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", YuGothic, Meiryo, sans-serif; }
+html:lang(zh) { --font-sans: "Tatters Plex Latin", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif; }
+/* keep-all 은 한국어 낱말을 지키는 규칙 — 띄어쓰기가 없는 일본어 · 중국어에서는 줄이 안 갈라져 넘친다. 그 언어에서는 끄고 금칙 처리(line-break: strict)를 쓴다 */
+html:is(:lang(ja), :lang(zh)) body * { word-break: normal !important; line-break: strict; overflow-wrap: break-word; }
+html:is(:lang(ja), :lang(zh)) .tl-hero__sub, html:is(:lang(ja), :lang(zh)) .tl-def dd, html:is(:lang(ja), :lang(zh)) .tl-row__tagline { line-height: 1.75; }
+/* 제목은 줄 끝이 한 낱말만 남지 않게 */
+.tl-hero__title, .tl-h2, .tl-def dt, .section--title { text-wrap: balance; }
+.tl-hero__sub, .tl-sub, .tl-row__tagline, .tl-def dd { text-wrap: pretty; }
+
+/* 본문으로 건너뛰기 — 키보드로 첫 Tab 에만 보인다 */
+.tl-skip { position: fixed; left: 12px; top: -100px; z-index: 100; padding: 10px 16px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
+.tl-skip:focus { top: 12px; }
+main[id] { scroll-margin-top: 5rem; }
+#products { scroll-margin-top: 6rem; }
+
+/* 머리 — 좁은 화면에서도 로고 전체(테마는 700 이하에서 유령만 남긴다), 언어 바꾸기는 메뉴 오른쪽 · 휴대폰에서는 메뉴 단추 왼쪽 */
+@media screen and (max-width: 700px) { .header .left-block { width: auto; } }
+.header .right-block { gap: 8px; }
+.header .right-block .nav { order: 1; }
+.header .right-block .tl-lang { order: 2; }
+.header .right-block .mini-nav--toggle { order: 3; }
+button.mini-nav--toggle { appearance: none; background: none; border: 0; padding: 0; display: grid; place-items: center; width: 44px; height: 44px; color: inherit; }
+@media screen and (min-width: 960px) { button.mini-nav--toggle { display: none; } .header .right-block { gap: 20px; } }
+.nav-item[aria-current="page"] { color: var(--indigo); }
+
+.tl-lang { position: relative; font-size: 14px; }
+.tl-lang__btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border-radius: 8px; color: var(--ink-2); cursor: pointer; list-style: none; user-select: none; }
+.tl-lang__btn::-webkit-details-marker { display: none; }
+.tl-lang__btn::after { content: ""; width: 6px; height: 6px; margin-left: 2px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.tl-lang[open] .tl-lang__btn::after { transform: translateY(1px) rotate(-135deg); }
+.tl-lang__btn:hover, .tl-lang[open] .tl-lang__btn { color: var(--indigo); background: rgba(45, 63, 184, .07); }
+.tl-lang__btn:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
+.tl-lang__list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; min-width: 176px; margin: 0; padding: 6px; list-style: none; background: #fff; border: 1.5px dashed var(--seam); border-radius: 12px; box-shadow: 0 10px 30px -12px rgba(20, 26, 38, .28); }
+.tl-lang__list li { margin: 0; }
+.tl-lang__list a { display: flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 8px; color: var(--ink); text-decoration: none; }
+.tl-lang__list a:hover { background: var(--paper); color: var(--indigo); }
+.tl-lang__list a.is-current { font-weight: 600; color: var(--indigo); }
+.tl-lang__list a.is-current::after { content: ""; width: 8px; height: 8px; margin-left: auto; border-radius: 50%; background: var(--q-blue); }
+@media (max-width: 520px) { .tl-lang__cur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+
+/* 제품 줄 — 행동은 제품 홈(독립 사이트) 하나, 아래에 주소 */
+.tl-row__domain { font-family: var(--font-mono); font-size: 13px; color: var(--ink-2); }
+@media (max-width: 1080px) { .tl-row__act { gap: 8px 16px; } }
+
+/* 발 — 모든 페이지에서 같은 종이색, 칸: 이름 · 제품 · 회사 · 언어 */
+.tl-footer { background: var(--paper); color: var(--ink-2); border-top: 1.5px dashed var(--seam); padding: 0; }
+.tl-footer__grid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 32px 40px; padding-top: 56px; padding-bottom: 48px; }
+.tl-footer__line { text-wrap: pretty; margin: 16px 0 0; max-width: 24em; font-size: 14px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
+.tl-footer .footer-title { margin: 0 0 12px; font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--ink); letter-spacing: 0; text-transform: none; }
+.tl-footer ul { list-style: none; margin: 0; padding: 0; }
+.tl-footer li { margin: 0; font-size: 14px; line-height: 1.5; }
+.tl-footer li a { display: inline-flex; align-items: center; min-height: 32px; color: var(--ink-2); text-decoration: none; }
+.tl-footer li a:hover { color: var(--indigo); text-decoration: underline; text-underline-offset: 3px; }
+.tl-footer li a[aria-current] { color: var(--ink); font-weight: 600; }
+.tl-footer .footer-tm { color: var(--ink-2); }   /* 테마 #6b737c 는 종이색 위 4.24:1 */
+.tl-footer__langs { display: flex; flex-wrap: wrap; gap: 0 18px; max-width: 16rem; }
+.tl-footer .lower-footer { border-top: 1px solid var(--paper-2); padding: 20px 0 28px; font-size: 13px; color: var(--ink-2); }
+.tl-footer .lower-footer .container { display: block; }
+@media (max-width: 900px) { .tl-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tl-footer__brand { grid-column: 1 / -1; } }
+.tl-footer .container { padding-left: max(20px, 8vw); padding-right: max(20px, 8vw); }
+
+/* 첫 화면의 한 순간 — 퀼트 조각이 한 번 차례로 놓인다(처음 열 때만, 움직임 줄이기에서는 없음) */
+@media (prefers-reduced-motion: no-preference) {
+  .tl-quilt .tl-patch { animation: tl-place .7s cubic-bezier(.16, 1, .3, 1) backwards; }
+  .tl-patch--c1 { animation-delay: .05s !important; } .tl-patch--ap { animation-delay: .1s !important; } .tl-patch--c2 { animation-delay: .15s !important; }
+  .tl-patch--tm { animation-delay: .2s !important; } .tl-patch--c3 { animation-delay: .25s !important; } .tl-patch--ag { animation-delay: .3s !important; }
+  .tl-patch--c4 { animation-delay: .35s !important; } .tl-patch--dc { animation-delay: .4s !important; } .tl-patch--c5 { animation-delay: .45s !important; }
+  .tl-patch--c6 { animation-delay: .5s !important; }
+}
+/* 처음부터 보이는 상태에서 시작(투명 0 이 아님) — 애니메이션이 돌지 않아도 조각은 그대로 있다 */
+@keyframes tl-place { from { opacity: .35; transform: translateY(10px) scale(.96); } }
+/* 브라우저가 그리는 것도 사이트 색으로 */
+::selection { background: rgba(45, 63, 184, .18); color: var(--ink); }
+.tl-method ::selection { background: rgba(201, 210, 246, .3); color: #fff; }
+input, textarea { caret-color: var(--indigo); }
+
+/* 한국어는 페이지 전체에서 낱말 단위로 줄을 바꾼다 — About 본문이 '회 / 사입니다' 로 갈라졌다 */
+html:lang(ko) body { word-break: keep-all; overflow-wrap: break-word; }
+/* 지금 페이지 메뉴: 테마 초록 #20c997 은 흰 바탕 2.1:1 — 행동 색 인디고로 */
+.header .nav-item.active, .header .nav-item[aria-current="page"] { color: var(--indigo); }
+/* About 인용 — 한글에 기울임(가짜 이탤릭)을 걸지 않는다. 선 색은 사이트의 행동 색 */
+.about--body blockquote { border-left-color: var(--indigo); font-style: normal; color: var(--ink-2); }
+.about--body blockquote p, .about--body blockquote em { font-style: normal; }
+.about--body .md-content blockquote::before { content: none; }   /* 테마의 초록 2px 선 — 위 선과 겹쳐 두 줄이 됐다 */
+.about--body .md-content blockquote { font-style: normal; }
+/* 터미널 조각의 커서는 깜박이지 않는다 — 첫 화면의 움직임은 조각이 놓이는 한 번만(impeccable 검사: 장식 커서) */
+.tl-caret { animation: none; }
+.header .nav li .nav-item.active, .header .nav li .nav-item:hover { color: var(--indigo); }   /* 테마 .nav li .nav-item.active(초록) 보다 한 단계 위 */
+.about--body p, .md-content blockquote p { text-wrap: pretty; }
+/* 키보드 초점 — 단추 · 메뉴 · 발 링크 · 메뉴 단추 모두 같은 인디고 고리. 어두운 띠에서는 밝은 고리 */
+.tl-btn:focus-visible, .nav-item:focus-visible, .tl-link:focus-visible, .tl-footer a:focus-visible, .header .logo-img:focus-visible, button.mini-nav--toggle:focus-visible, .tl-lang__list a:focus-visible, .company-info a:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; border-radius: 6px; }
+.tl-method a:focus-visible { outline-color: #c9d2f6; }
+.tl-btn--primary:focus-visible { outline-offset: 3px; box-shadow: 0 0 0 2px var(--paper); }
+/* 우리는 — 첫 화면과 제품 사이의 한 문장. 왼쪽 이름, 오른쪽 문장, 위아래 점선 솔기 */
+.tl-us { padding: 0 0 80px; }
+.tl-us__inner { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; align-items: baseline; padding-top: 56px; border-top: 1.5px dashed var(--seam); }
+.tl-us__title { margin: 0; font-size: 17px; font-weight: 600; color: var(--ink-2); letter-spacing: -.01em; }
+.tl-us__text { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.tl-us__lede { margin: 0; font-size: clamp(1.35rem, 1rem + 1vw, 1.75rem); line-height: 1.5; font-weight: 600; letter-spacing: -.015em; color: var(--ink); max-width: 34em; word-break: keep-all; text-wrap: pretty; }
+:lang(ja) .tl-us__lede, :lang(zh-Hans) .tl-us__lede { word-break: normal; line-break: strict; }
+@media (max-width: 860px) { .tl-us__inner { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-top: 40px; } .tl-us { padding-bottom: 56px; } }
