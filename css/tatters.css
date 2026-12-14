@@ -1981,3 +1981,11 @@ main[id], section[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* About 맺음말 — 회사 정보 뒤 조금 사적인 한마디(2026-12-14). 퀼트 솔기 점선으로 앞 절과 가르고, 좁은 단으로 */
+.afterword { padding: 56px 0 72px; }
+.afterword__inner { max-width: 42rem; border-top: 1.5px dashed var(--ink-3); padding-top: 28px; }
+.afterword .eyebrow { margin-bottom: 16px; }
+.afterword p { color: var(--ink-2); line-height: 1.85; margin: 0 0 0.9rem; word-break: keep-all; }
+.afterword .afterword__sign { margin-top: 1.4rem; color: var(--ink-3); font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.9rem; }
+
