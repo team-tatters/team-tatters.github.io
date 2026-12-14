@@ -1,0 +1,19 @@
+# Tatters Lab
+
+> Tatters Lab Inc. is a small software company in Korea (tatters since 2018, tatters lab since 2024). It builds tools for working with AI coding agents: strata-kit, an open-source (MIT) methodology kit, and Quilt, a Mac app that turns the AI agents of your own subscriptions into one hub.
+
+The site is in six languages: English (default), Korean, Japanese, Simplified Chinese, Spanish and French.
+
+## Company
+
+- [Home](https://tatters.io/): what Tatters Lab makes and how it works
+- [About](https://tatters.io/about/): history, why we started, company information (contact@tatters.io)
+
+## Products
+
+- [strata-kit](https://strata.tatters.io/): rules for AI agents kept as data, carried across sessions; runs on Claude Code, Codex and agents that read AGENTS.md. Source: https://github.com/team-tatters/strata-kit
+- [Quilt](https://quilt.tatters.io/): one hub for Claude Code, Codex and Antigravity on your own subscriptions; macOS app in closed beta, free download
+
+## Optional
+
+- [GitHub](https://github.com/team-tatters)
